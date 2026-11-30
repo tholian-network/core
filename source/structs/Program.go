@@ -176,7 +176,7 @@ func (program *Program) IsService() bool {
 
 		if program.Command != "" && program.Folder != "" {
 
-			var is_server bool = false
+			is_server := false
 
 			for c := 0; c < len(program.Connections); c++ {
 

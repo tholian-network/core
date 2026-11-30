@@ -5,8 +5,9 @@ import "encoding/hex"
 import "strings"
 
 type Network struct {
-	Name   string `json:"name"`
-	Subnet string `json:"subnet"`
+	Name     string `json:"name"`
+	Registry string `json:"registry"`
+	Subnet   string `json:"subnet"`
 }
 
 func NewNetwork() Network {
@@ -14,6 +15,7 @@ func NewNetwork() Network {
 	var network Network
 
 	network.Name = Any
+	network.Registry = Any
 	network.Subnet = Any
 
 	return network
@@ -22,12 +24,18 @@ func NewNetwork() Network {
 
 func ToNetwork(value string) Network {
 
-	network := NewNetwork()
 	value = strings.TrimSpace(value)
+
+
+	var network Network
+
+	network.Name = Any
+	network.Registry = Any
+	network.Subnet = Any
 
 	if strings.Contains(value, "/") {
 		network.SetSubnet(value)
-	} else {
+	} else if types.IsASN(network.Name) {
 		network.SetName(value)
 	}
 
@@ -64,6 +72,15 @@ func (network *Network) IsValid() bool {
 
 func (network *Network) Matches(name string, subnet string) bool {
 
+
+
+	// TODO: Remove HasName() and HasSubnet() methods
+	// TODO: Add network.Registry and matches_registry support
+
+
+
+
+
 	if network.IsAny() == true {
 		// XXX: Special case, Any should match anything
 		return true
@@ -83,6 +100,18 @@ func (network *Network) MatchesName(value string) bool {
 	if network.Name == value {
 		return true
 	} else if network.Name == Any {
+		return true
+	}
+
+	return false
+
+}
+
+func (network *Network) MatchesRegistry(value string) bool {
+
+	if network.Registry == value {
+		return true
+	} else if network.Registry == Any {
 		return true
 	}
 

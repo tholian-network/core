@@ -4,16 +4,20 @@ import "sort"
 import "strings"
 
 type Network struct {
-	Name    string   `json:"name"`
-	Subnets []Subnet `json:"subnets"`
+	Name     string   `json:"name"`
+	Registry string   `json:"registry"`
+	Subnets  []Subnet `json:"subnets"`
 }
 
 func NewNetwork(name string) Network {
 
 	var network Network
 
-	network.SetName(name)
+	network.Name = ""
+	network.Registry = ""
 	network.Subnets = make([]Subnet, 0)
+
+	network.SetName(name)
 
 	return network
 
@@ -82,11 +86,37 @@ func (network *Network) SetName(value string) {
 	network.Name = strings.TrimSpace(value)
 }
 
+func (network *Network) SetRegistry(value string) {
+
+	if value == "AFRINIC" {
+
+		network.Registry = "AFRINIC"
+
+	} else if value == "APNIC" {
+
+		network.Registry = "APNIC"
+
+	} else if value == "ARIN" {
+
+		network.Registry = "ARIN"
+
+	} else if value == "LACNIC" {
+
+		network.Registry = "LACNIC"
+
+	} else if value == "RIPE" {
+
+		network.Registry = "RIPE"
+
+	}
+
+}
+
 func (network *Network) AddSubnet(value Subnet) {
 
 	if value.IsValid() {
 
-		var found bool = false
+		found := false
 
 		for s := 0; s < len(network.Subnets); s++ {
 
