@@ -1,5 +1,6 @@
 package methods
 
+import "tholian-core/protocols/tholian/types"
 import "regexp"
 import "testing"
 
@@ -7,7 +8,7 @@ var methodPattern = regexp.MustCompile(`^tholian-[a-z0-9-]+\.[A-Z][A-Za-z0-9]*$`
 
 func TestAllMethodsAreUniqueAndWellFormed(t *testing.T) {
 
-	seen := make(map[Method]bool)
+	seen := make(map[types.Method]bool)
 
 	for _, method := range AllMethods() {
 

@@ -1,4 +1,4 @@
-package methods
+package types
 
 import "fmt"
 import "strings"
@@ -28,10 +28,8 @@ func (method Method) String() string {
 
 func (method Method) IsValid() bool {
 
-	for _, candidate := range all_methods {
-		if candidate == method {
-			return true
-		}
+	if method.Project() != "" && method.Action() != "" {
+		return true
 	}
 
 	return false
