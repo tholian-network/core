@@ -22,29 +22,21 @@ func NewSubnet() Subnet {
 
 func ToSubnet(value string) Subnet {
 
-	subnet := NewSubnet()
-	value = strings.TrimSpace(value)
+	var subnet Subnet
 
-	if strings.Contains(value, "/") {
-		subnet.SetSubnet(value)
-	} else {
-		subnet.SetName(value)
+	subnet.Name = Any
+	subnet.Subnet = Any
+
+	tmp := strings.TrimSpace(value)
+
+	if isSubnet(tmp) == true {
+		subnet.SetSubnet(tmp)
+	} else if types.IsASN(tmp) == true {
+		subnet.SetName(tmp)
 	}
 
 	return subnet
 
-}
-
-func (subnet *Subnet) IsAny() bool {
-	return subnet.Name == Any && subnet.Subnet == Any
-}
-
-func (subnet *Subnet) HasName() bool {
-	return types.IsASN(subnet.Name)
-}
-
-func (subnet *Subnet) HasSubnet() bool {
-	return isSubnet(subnet.Subnet)
 }
 
 func (subnet *Subnet) Equal(value Subnet) bool {
@@ -59,29 +51,42 @@ func (subnet *Subnet) Equal(value Subnet) bool {
 }
 
 func (subnet *Subnet) IsValid() bool {
-	return subnet.HasName() != subnet.HasSubnet()
+
+	if subnet.Name != Any && types.IsASN(subnet.Name) {
+		return subnet.Subnet == Any
+	} else if subnet.Subnet != Any && isSubnet(subnet.Subnet) {
+		return subnet.Name == Any
+	}
+
+	return false
+
 }
 
 func (subnet *Subnet) Matches(name string, net string) bool {
+	return subnet.MatchesName(name) && subnet.MatchesSubnet(net)
+}
 
-	if subnet.IsAny() {
+func (subnet *Subnet) MatchesName(value string) bool {
+
+	if subnet.Name == value {
 		return true
-	} else if subnet.IsValid() == false {
-		return false
+	} else if subnet.Name == Any {
+		return true
 	}
 
-	matches_name := true
-	matches_subnet := true
+	return false
 
-	if subnet.HasName() {
-		matches_name = subnet.Name == name
+}
+
+func (subnet *Subnet) MatchesSubnet(value string) bool {
+
+	if subnet.Subnet != Any && value != Any {
+		return containsSubnet(subnet.Subnet, value)
+	} else if subnet.Subnet == Any {
+		return true
 	}
 
-	if subnet.HasSubnet() {
-		matches_subnet = net != "" && net != Any && containsSubnet(subnet.Subnet, net)
-	}
-
-	return matches_name && matches_subnet
+	return false
 
 }
 
@@ -111,11 +116,11 @@ func (subnet *Subnet) Hash() string {
 
 	hash := ""
 
-	if subnet.HasName() {
+	if types.IsASN(subnet.Name) == true {
 
 		hash = subnet.Name
 
-	} else if subnet.HasSubnet() {
+	} else if isSubnet(subnet.Subnet) == true {
 
 		address, prefix := toSubnet(subnet.Subnet)
 
@@ -138,6 +143,13 @@ func (subnet *Subnet) Hash() string {
 			}
 
 		}
+
+	} else {
+
+		hash = toHash(
+			subnet.Name,
+			subnet.Subnet,
+		)
 
 	}
 

@@ -214,6 +214,7 @@ func (network *Network) Hash() string {
 		values := make([]string, 0)
 
 		values = append(values, network.Name)
+		values = append(values, network.Registry)
 
 		hashes := make([]string, 0)
 

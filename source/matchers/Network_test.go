@@ -1,6 +1,7 @@
 package matchers
 
 import "testing"
+import "fmt"
 
 func TestNetworkDefaults(t *testing.T) {
 
@@ -10,7 +11,7 @@ func TestNetworkDefaults(t *testing.T) {
 		t.Fatalf("unexpected defaults: %+v", network)
 	}
 
-	if network.IsAny() == false || network.IsValid() == true {
+	if network.IsValid() == true {
 		t.Fatal("a fresh network matcher should be any and invalid")
 	}
 
@@ -120,28 +121,28 @@ func TestNetworkMatches(t *testing.T) {
 	network := NewNetwork()
 	network.SetSubnet("1.3.3.0/24")
 
-	if network.Matches("any", "1.3.3.7/32") == false {
+	if network.Matches("any", "any", "1.3.3.7/32") == false {
 		t.Fatal("expected the subnet to match a contained address")
 	}
 
-	if network.Matches("any", "1.3.4.7/32") == true {
+	if network.Matches("any", "any", "1.3.4.7/32") == true {
 		t.Fatal("subnet matched an unrelated address")
 	}
 
 	network = NewNetwork()
 	network.SetName("AS1337")
 
-	if network.Matches("AS1337", "any") == false {
+	if network.Matches("AS1337", "any", "any") == false {
 		t.Fatal("expected the name to match")
 	}
 
-	if network.Matches("AS1338", "any") == true {
+	if network.Matches("AS1338", "any", "any") == true {
 		t.Fatal("name matched an unrelated ASN")
 	}
 
 	network = NewNetwork()
 
-	if network.Matches("AS1337", "1.3.3.7/32") == false {
+	if network.Matches("AS1337", "any", "1.3.3.7/32") == false {
 		t.Fatal("an any network should match everything")
 	}
 
@@ -151,31 +152,34 @@ func TestNetworkValidation(t *testing.T) {
 
 	network := NewNetwork()
 
-	if network.IsAny() == false || network.IsValid() == true || network.HasName() == true || network.HasSubnet() == true {
+	if network.IsValid() == true {
 		t.Fatalf("unexpected fresh network state: %+v", network)
 	}
 
 	network.SetName("AS1337")
 
-	if network.IsAny() == true || network.IsValid() == false || network.HasName() == false || network.HasSubnet() == true {
+	if network.IsValid() == false {
 		t.Fatalf("unexpected name network state: %+v", network)
 	}
 
 	network.SetSubnet("1.3.3.0/24")
 
-	if network.IsAny() == true || network.IsValid() == false || network.HasName() == true || network.HasSubnet() == false {
+	if network.IsValid() == false {
 		t.Fatalf("unexpected subnet network state: %+v", network)
 	}
 
-	invalid := Network{Name: "AS1337", Subnet: "1.3.3.0/24"}
+	invalid := Network{Name: "AS1337", Registry: Any, Subnet: "1.3.3.0/24"}
 
 	if invalid.IsValid() == true {
 		t.Fatal("a network with both selectors should be invalid")
 	}
 
-	invalid = Network{Name: "NOT-AN-ASN", Subnet: Any}
+	invalid = Network{Name: "NOT-AN-ASN", Registry: Any, Subnet: Any}
 
-	if invalid.IsAny() == true || invalid.IsValid() == true || invalid.HasName() == true {
+	if invalid.IsValid() == true {
+
+		fmt.Println(invalid)
+
 		t.Fatal("an invalid name should not be a valid selector")
 	}
 
@@ -197,7 +201,7 @@ func TestNetworkSubnetValidation(t *testing.T) {
 		network := NewNetwork()
 		network.SetSubnet(value)
 
-		if network.HasSubnet() == false {
+		if network.IsValid() == false {
 			t.Errorf("expected %q to be a valid subnet", value)
 		}
 
@@ -218,7 +222,7 @@ func TestNetworkSubnetValidation(t *testing.T) {
 		network := NewNetwork()
 		network.SetSubnet(value)
 
-		if network.HasSubnet() == true || network.IsAny() == false {
+		if network.IsValid() == true {
 			t.Errorf("expected %q to be rejected", value)
 		}
 
@@ -230,19 +234,19 @@ func TestToNetwork(t *testing.T) {
 
 	network := ToNetwork("AS1337")
 
-	if network.HasName() == false || network.IsValid() == false {
+	if network.IsValid() == false {
 		t.Fatalf("unexpected ASN network: %+v", network)
 	}
 
 	network = ToNetwork("1.3.3.0/24")
 
-	if network.HasSubnet() == false || network.IsValid() == false {
+	if network.IsValid() == false {
 		t.Fatalf("unexpected subnet network: %+v", network)
 	}
 
 	network = ToNetwork("1.3.3.0/33")
 
-	if network.IsAny() == false || network.IsValid() == true {
+	if network.IsValid() == true {
 		t.Fatalf("unexpected invalid network: %+v", network)
 	}
 

@@ -24,40 +24,28 @@ func NewNetwork() Network {
 
 func ToNetwork(value string) Network {
 
-	value = strings.TrimSpace(value)
-
-
 	var network Network
 
 	network.Name = Any
 	network.Registry = Any
 	network.Subnet = Any
 
-	if strings.Contains(value, "/") {
-		network.SetSubnet(value)
-	} else if types.IsASN(network.Name) {
-		network.SetName(value)
+	tmp := strings.TrimSpace(value)
+
+	if isSubnet(tmp) == true {
+		network.SetSubnet(tmp)
+	} else if types.IsASN(tmp) == true {
+		network.SetName(tmp)
 	}
 
 	return network
 
 }
 
-func (network *Network) IsAny() bool {
-	return network.Name == Any && network.Subnet == Any
-}
-
-func (network *Network) HasName() bool {
-	return types.IsASN(network.Name)
-}
-
-func (network *Network) HasSubnet() bool {
-	return isSubnet(network.Subnet)
-}
-
 func (network *Network) Equal(value Network) bool {
 
 	if network.Name == value.Name &&
+		network.Registry == value.Registry &&
 		network.Subnet == value.Subnet {
 		return true
 	}
@@ -67,32 +55,21 @@ func (network *Network) Equal(value Network) bool {
 }
 
 func (network *Network) IsValid() bool {
-	return network.HasName() != network.HasSubnet()
-}
 
-func (network *Network) Matches(name string, subnet string) bool {
-
-
-
-	// TODO: Remove HasName() and HasSubnet() methods
-	// TODO: Add network.Registry and matches_registry support
-
-
-
-
-
-	if network.IsAny() == true {
-		// XXX: Special case, Any should match anything
+	if network.Name != Any && types.IsASN(network.Name) == true {
+		return network.Subnet == Any
+	} else if network.Subnet != Any && isSubnet(network.Subnet) == true {
+		return network.Name == Any
+	} else if network.Registry != Any {
 		return true
-	} else if network.IsValid() == false {
-		return false
 	}
 
-	matches_name   := network.HasName() == false   || network.MatchesName(name)
-	matches_subnet := network.HasSubnet() == false || network.MatchesSubnet(subnet)
+	return false
 
-	return matches_name && matches_subnet
+}
 
+func (network *Network) Matches(name string, registry string, subnet string) bool {
+	return network.MatchesName(name) && network.MatchesRegistry(registry) && network.MatchesSubnet(subnet)
 }
 
 func (network *Network) MatchesName(value string) bool {
@@ -142,6 +119,10 @@ func (network *Network) SetName(value string) {
 
 }
 
+func (network *Network) SetRegistry(value string) {
+	network.Registry = strings.TrimSpace(value)
+}
+
 func (network *Network) SetSubnet(value string) {
 
 	value = strings.TrimSpace(value)
@@ -157,11 +138,11 @@ func (network *Network) Hash() string {
 
 	hash := ""
 
-	if network.HasName() {
+	if types.IsASN(network.Name) == true {
 
 		hash = network.Name
 
-	} else if network.HasSubnet() {
+	} else if isSubnet(network.Subnet) == true {
 
 		address, prefix := toSubnet(network.Subnet)
 
@@ -184,6 +165,14 @@ func (network *Network) Hash() string {
 			}
 
 		}
+
+	} else {
+
+		hash = toHash(
+			network.Name,
+			network.Registry,
+			network.Subnet,
+		)
 
 	}
 
