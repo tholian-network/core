@@ -41,8 +41,8 @@ func TestIsSupportedCapability(t *testing.T) {
 func TestIsReservedCapability(t *testing.T) {
 
 	reserved := []capabilities.Capability{
-		capabilities.GuardWrite,
-		capabilities.ScoutWrite,
+		capabilities.WatchtowerRead,
+		capabilities.WatchtowerWrite,
 	}
 
 	for _, capability := range reserved {
@@ -97,12 +97,8 @@ func TestMethodCapability(t *testing.T) {
 
 	}
 
-	if _, ok := MethodCapability(methods.Ping); ok == true {
+	if _, ok := MethodCapability(methods.CorePing); ok == true {
 		t.Fatal("RPC method was mapped to a capability")
-	}
-
-	if _, ok := MethodCapability(methods.WatchtowerListAudits); ok == true {
-		t.Fatal("watchtower method was mapped to a capability")
 	}
 
 }

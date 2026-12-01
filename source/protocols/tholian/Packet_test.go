@@ -2,8 +2,9 @@ package tholian
 
 import "encoding/json"
 import "testing"
+import "tholian-core/matchers"
 import "tholian-core/protocols/tholian/methods"
-import "tholian-core/protocols/tholian/parameters"
+import parameters_scout "tholian-core/protocols/tholian/parameters/scout"
 
 func TestNewPacket(t *testing.T) {
 
@@ -121,13 +122,13 @@ func TestNewEvent(t *testing.T) {
 func TestNewErrorResponse(t *testing.T) {
 
 	failure := NewError(ErrorForbidden, "not allowed")
-	packet := NewErrorResponse("id-1", methods.WatchtowerListAudits, failure)
+	packet := NewErrorResponse("id-1", methods.WatchtowerListSystems, failure)
 
 	if packet.IsError() == false {
 		t.Fatal("error response was not marked as error")
 	}
 
-	if packet.ID != "id-1" || packet.Method != methods.WatchtowerListAudits {
+	if packet.ID != "id-1" || packet.Method != methods.WatchtowerListSystems {
 		t.Fatal("error response fields were not preserved")
 	}
 
@@ -247,20 +248,26 @@ func TestPacketSetters(t *testing.T) {
 
 	packet.SetVersion("2")
 	packet.SetID("id-2")
-	packet.SetMethod(methods.Ping)
+	packet.SetMethod(methods.CorePing)
 
-	if packet.Version != "2" || packet.ID != "id-2" || packet.Method != methods.Ping {
+	if packet.Version != "2" || packet.ID != "id-2" || packet.Method != methods.CorePing {
 		t.Fatal("packet setters did not update fields")
 	}
 
 }
 
-func PackageSearchFixture() parameters.ScoutSearchPackages {
+func PackageSearchFixture() parameters_scout.SearchPackages {
 
-	var params parameters.ScoutSearchPackages
+	var params parameters_scout.SearchPackages
 
 	params.System = "system-1"
-	params.Search.Name = "log4j"
+	params.Search = matchers.Package{
+		Name: "log4j",
+		Version: "any",
+		Architecture: "any",
+		Manager: "any",
+		Vendor: "any",
+	}
 
 	return params
 

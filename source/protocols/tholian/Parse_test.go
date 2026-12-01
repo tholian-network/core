@@ -3,7 +3,7 @@ package tholian
 import "encoding/json"
 import "testing"
 import "tholian-core/protocols/tholian/methods"
-import "tholian-core/protocols/tholian/parameters"
+import parameters_scout "tholian-core/protocols/tholian/parameters/scout"
 
 func TestParseRequestRoundTrip(t *testing.T) {
 
@@ -27,7 +27,7 @@ func TestParseRequestRoundTrip(t *testing.T) {
 		t.Fatal("request correlation fields were not preserved")
 	}
 
-	params, err1 := DecodeParameters[parameters.ScoutSearchPackages](parsed)
+	params, err1 := DecodeParameters[parameters_scout.SearchPackages](parsed)
 
 	if err1 != nil {
 		t.Fatalf("DecodeParameters failed: %s", err1)
@@ -94,7 +94,7 @@ func TestParseEventRoundTrip(t *testing.T) {
 func TestParseErrorRoundTrip(t *testing.T) {
 
 	failure := NewError(ErrorForbidden, "not allowed")
-	packet := NewErrorResponse("id-1", methods.WatchtowerListAudits, failure)
+	packet := NewErrorResponse("id-1", methods.WatchtowerListSystems, failure)
 
 	parsed := Parse(packet.Bytes())
 
@@ -160,7 +160,7 @@ func TestBytesDefaultsVersion(t *testing.T) {
 
 	packet := Packet{
 		Type:   TypeRequest,
-		Method: methods.Ping,
+		Method: methods.CorePing,
 	}
 
 	parsed := Parse(packet.Bytes())

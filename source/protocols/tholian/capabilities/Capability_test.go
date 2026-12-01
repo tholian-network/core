@@ -5,15 +5,15 @@ import "testing"
 
 func TestCapabilityString(t *testing.T) {
 
-	if FirewallRead.String() != "tholian-firewall.read" {
+	if FirewallRead.String() != "tholian-firewall.Read" {
 		t.Fatalf("unexpected capability string: %q", FirewallRead.String())
 	}
 
-	if GuardWrite.String() != "tholian-guard.write" {
+	if GuardWrite.String() != "tholian-guard.Write" {
 		t.Fatalf("unexpected capability string: %q", GuardWrite.String())
 	}
 
-	if ScoutInstall.String() != "tholian-scout.install" {
+	if ScoutInstall.String() != "tholian-scout.Install" {
 		t.Fatalf("unexpected capability string: %q", ScoutInstall.String())
 	}
 

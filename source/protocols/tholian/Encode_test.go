@@ -2,13 +2,13 @@ package tholian
 
 import "testing"
 import "tholian-core/protocols/tholian/methods"
-import "tholian-core/protocols/tholian/parameters"
+import parameters_scout "tholian-core/protocols/tholian/parameters/scout"
 
 func TestEncodeDefaultsVersion(t *testing.T) {
 
 	packet := Packet{
 		Type:   TypeRequest,
-		Method: methods.Ping,
+		Method: methods.CorePing,
 	}
 
 	blob, err := Encode(packet)
@@ -61,7 +61,7 @@ func TestEncodeDecodeRequestRoundTrip(t *testing.T) {
 		t.Fatal("request correlation fields were not preserved")
 	}
 
-	params, err3 := DecodeParameters[parameters.ScoutSearchPackages](decoded)
+	params, err3 := DecodeParameters[parameters_scout.SearchPackages](decoded)
 
 	if err3 != nil {
 		t.Fatalf("DecodeParameters failed: %s", err3)

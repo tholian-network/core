@@ -139,7 +139,7 @@ func (scope *Scope) AllowsNetworks(values []matchers.Network) bool {
 
 		for _, allowed := range scope.Networks {
 
-			if allowed.Matches(value.Name, value.Subnet) {
+			if allowed.Matches(value.Name, value.Registry, value.Subnet) {
 				found = true
 				break
 			}

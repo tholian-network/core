@@ -1,11 +1,11 @@
 package tholian
 
 import "testing"
-import "tholian-core/protocols/tholian/parameters"
+import parameters_scout "tholian-core/protocols/tholian/parameters/scout"
 
 func TestDecodeRejectsUnsupportedVersion(t *testing.T) {
 
-	_, err := Decode([]byte(`{"version":"999","type":"request","method":"tholian-rpc.Ping"}`), 0)
+	_, err := Decode([]byte(`{"version":"999","type":"request","method":"tholian-core.Ping"}`), 0)
 
 	if err == nil {
 		t.Fatal("unsupported version was accepted")
@@ -15,7 +15,7 @@ func TestDecodeRejectsUnsupportedVersion(t *testing.T) {
 
 func TestDecodeRejectsInvalidType(t *testing.T) {
 
-	_, err := Decode([]byte(`{"version":"1","type":"nonsense","method":"tholian-rpc.Ping"}`), 0)
+	_, err := Decode([]byte(`{"version":"1","type":"nonsense","method":"tholian-core.Ping"}`), 0)
 
 	if err == nil {
 		t.Fatal("invalid type was accepted")
@@ -25,7 +25,7 @@ func TestDecodeRejectsInvalidType(t *testing.T) {
 
 func TestDecodeRejectsMissingType(t *testing.T) {
 
-	_, err := Decode([]byte(`{"version":"1","method":"tholian-rpc.Ping"}`), 0)
+	_, err := Decode([]byte(`{"version":"1","method":"tholian-core.Ping"}`), 0)
 
 	if err == nil {
 		t.Fatal("missing type was accepted")
@@ -35,7 +35,7 @@ func TestDecodeRejectsMissingType(t *testing.T) {
 
 func TestDecodeRejectsLegacyKind(t *testing.T) {
 
-	_, err := Decode([]byte(`{"version":"1","kind":"request","method":"tholian-rpc.Ping"}`), 0)
+	_, err := Decode([]byte(`{"version":"1","kind":"request","method":"tholian-core.Ping"}`), 0)
 
 	if err == nil {
 		t.Fatal("legacy kind field was accepted")
@@ -45,7 +45,7 @@ func TestDecodeRejectsLegacyKind(t *testing.T) {
 
 func TestDecodeRejectsOversizedMessage(t *testing.T) {
 
-	blob := []byte(`{"version":"1","type":"request","method":"tholian-rpc.Ping","parameters":{"value":"`)
+	blob := []byte(`{"version":"1","type":"request","method":"tholian-core.Ping","parameters":{"value":"`)
 
 	for len(blob) < 64 {
 		blob = append(blob, 'a')
@@ -63,14 +63,14 @@ func TestDecodeRejectsOversizedMessage(t *testing.T) {
 
 func TestDecodeParametersRejectsMissingOrInvalidData(t *testing.T) {
 
-	_, err0 := DecodeParameters[parameters.ScoutSearchPackages](Packet{})
+	_, err0 := DecodeParameters[parameters_scout.SearchPackages](Packet{})
 
 	if err0 == nil {
 		t.Fatal("missing parameters were accepted")
 	}
 
 	packet := Packet{Parameters: []byte(`not-json`)}
-	_, err1 := DecodeParameters[parameters.ScoutSearchPackages](packet)
+	_, err1 := DecodeParameters[parameters_scout.SearchPackages](packet)
 
 	if err1 == nil {
 		t.Fatal("invalid parameters were accepted")
@@ -97,7 +97,7 @@ func TestDecodeResultRejectsMissingOrInvalidData(t *testing.T) {
 
 func FuzzDecode(f *testing.F) {
 
-	f.Add([]byte(`{"version":"1","type":"request","method":"tholian-rpc.Ping"}`))
+	f.Add([]byte(`{"version":"1","type":"request","method":"tholian-core.Ping"}`))
 	f.Add([]byte(`{"version":"1","type":"event","method":"tholian-guard.Online","parameters":{}}`))
 	f.Add([]byte(`not-json`))
 

@@ -333,7 +333,7 @@ func (response *Response) MatchesNetwork(network Network) bool {
 
 		for s := 0; s < len(network.Subnets); s++ {
 
-			if response.Networks[n].Matches(network.Subnets[s].Name, network.Subnets[s].String()) {
+			if response.Networks[n].Matches(network.Subnets[s].Name, network.Registry, network.Subnets[s].String()) {
 				return true
 			}
 
