@@ -4,6 +4,7 @@ import "tholian-core/protocols/tholian/types"
 import methods_core "tholian-core/protocols/tholian/methods/core"
 import methods_firewall "tholian-core/protocols/tholian/methods/firewall"
 import methods_guard "tholian-core/protocols/tholian/methods/guard"
+import methods_recon "tholian-core/protocols/tholian/methods/recon"
 import methods_scout "tholian-core/protocols/tholian/methods/scout"
 import methods_watchtower "tholian-core/protocols/tholian/methods/watchtower"
 
@@ -51,6 +52,37 @@ var all_methods = []types.Method{
 	methods_guard.UpdateFiles,
 	methods_guard.UpdatePrograms,
 	methods_guard.UpdateServices,
+
+	methods_recon.Install,
+	methods_recon.Uninstall,
+	methods_recon.Export,
+	methods_recon.ExportCountries,
+	methods_recon.ExportCredentials,
+	methods_recon.ExportDevices,
+	methods_recon.ExportDistributions,
+	methods_recon.ExportIncidents,
+	methods_recon.ExportInternet,
+	methods_recon.ExportMitigations,
+	methods_recon.ExportNetworks,
+	methods_recon.ExportProviders,
+	methods_recon.ExportTimeslots,
+	methods_recon.ExportTimezones,
+	methods_recon.ExportVulnerabilities,
+	methods_recon.ExportWeaknesses,
+	methods_recon.Update,
+	methods_recon.UpdateCountries,
+	methods_recon.UpdateCredentials,
+	methods_recon.UpdateDevices,
+	methods_recon.UpdateDistributions,
+	methods_recon.UpdateIncidents,
+	methods_recon.UpdateInternet,
+	methods_recon.UpdateMitigations,
+	methods_recon.UpdateNetworks,
+	methods_recon.UpdateProviders,
+	methods_recon.UpdateTimeslots,
+	methods_recon.UpdateTimezones,
+	methods_recon.UpdateVulnerabilities,
+	methods_recon.UpdateWeaknesses,
 
 	methods_scout.Install,
 	methods_scout.Uninstall,
