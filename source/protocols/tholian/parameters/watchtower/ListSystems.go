@@ -1,6 +1,9 @@
 package watchtower
 
+import "tholian-core/protocols/tholian/permissions"
+
 type ListSystems struct {
-	System string `json:"system,omitempty"`
-	Limit  int    `json:"limit,omitempty"`
+	Limit   int                 `json:"limit,omitempty"`
+	Offset  int                 `json:"offset,omitempty"`
+	Session permissions.Session `json:"session"`
 }

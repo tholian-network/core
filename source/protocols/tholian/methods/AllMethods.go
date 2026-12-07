@@ -112,17 +112,11 @@ var all_methods = []types.Method{
 	methods_scout.UpdatePackage,
 	methods_scout.UpdatePackages,
 
-	methods_watchtower.ListFindings,
-	methods_watchtower.ListGrants,
-	methods_watchtower.ListReports,
+	methods_watchtower.Connect,
+	methods_watchtower.ConnectSystem,
+	methods_watchtower.Disconnect,
+	methods_watchtower.DisconnectSystem,
 	methods_watchtower.ListSystems,
-	methods_watchtower.CollectReport,
-	methods_watchtower.AccessAccept,
-	methods_watchtower.AccessChange,
-	methods_watchtower.AccessDeny,
-	methods_watchtower.AccessSystem,
-	methods_watchtower.SubscribeSystem,
-	methods_watchtower.UnsubscribeSystem,
 
 }
 

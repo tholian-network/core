@@ -4,19 +4,11 @@ import "tholian-core/protocols/tholian/types"
 
 const (
 
-	AccessAccept types.Method = "tholian-watchtower.AccessAccept"
-	AccessChange types.Method = "tholian-watchtower.AccessChange"
-	AccessDeny   types.Method = "tholian-watchtower.AccessDeny"
-	AccessSystem types.Method = "tholian-watchtower.AccessSystem"
+	Connect          types.Method = "tholian-watchtower.Connect"
+	Disconnect       types.Method = "tholian-watchtower.Disconnect"
+	ListSystems      types.Method = "tholian-watchtower.ListSystems"
 
-	CollectReport types.Method = "tholian-watchtower.CollectReport"
-
-	ListFindings types.Method = "tholian-watchtower.ListFindings"
-	ListGrants   types.Method = "tholian-watchtower.ListGrants"
-	ListReports  types.Method = "tholian-watchtower.ListReports"
-	ListSystems  types.Method = "tholian-watchtower.ListSystems"
-
-	SubscribeSystem   types.Method = "tholian-watchtower.SubscribeSystem"
-	UnsubscribeSystem types.Method = "tholian-watchtower.UnsubscribeSystem"
+	ConnectSystem    types.Method = "tholian-watchtower.ConnectSystem"
+	DisconnectSystem types.Method = "tholian-watchtower.DisconnectSystem"
 
 )

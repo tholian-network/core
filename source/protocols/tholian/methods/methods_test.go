@@ -88,7 +88,6 @@ func TestMethodWireValues(t *testing.T) {
 		methods_guard.ExecuteProgram:         "tholian-guard.ExecuteProgram",
 		methods_scout.CollectPackages:        "tholian-scout.CollectPackages",
 		methods_scout.SearchPackages:         "tholian-scout.SearchPackages",
-		methods_watchtower.ListReports:       "tholian-watchtower.ListReports",
 		methods_watchtower.ListSystems:       "tholian-watchtower.ListSystems",
 	}
 
