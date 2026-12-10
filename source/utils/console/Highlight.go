@@ -13,7 +13,7 @@ var palette map[string]string = map[string]string{
 
 func isNumber(chunk string) bool {
 
-	var result bool = true
+	result := true
 
 	for c := 0; c < len(chunk); c++ {
 
@@ -38,9 +38,9 @@ func isNumber(chunk string) bool {
 
 func Highlight(line string) string {
 
-	var result string
-	var suffix string
-	var prefix string
+	result := ""
+	suffix := ""
+	prefix := ""
 
 	if strings.HasPrefix(line, "    ") {
 		prefix = line[0:strings.Index(line, strings.TrimSpace(line))]

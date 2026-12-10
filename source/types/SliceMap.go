@@ -19,7 +19,7 @@ func NewSliceMap[Type any]() *SliceMap[Type] {
 
 func (self *SliceMap[Type]) Contains(key string) bool {
 
-	var result bool
+	result := false
 
 	self.mutex.RLock()
 

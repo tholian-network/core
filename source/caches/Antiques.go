@@ -31,7 +31,7 @@ func (cache *Antiques) Add(value structs.Antique) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Vendor != "" && value.Name != "" && value.Version.String() != "" {
 
@@ -286,7 +286,7 @@ func (cache *Antiques) Remove(identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if identifier != "" {
 

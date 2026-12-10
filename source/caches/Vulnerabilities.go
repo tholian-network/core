@@ -41,7 +41,7 @@ func (cache *Vulnerabilities) Add(value structs.Vulnerability) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -1493,7 +1493,7 @@ func (cache *Vulnerabilities) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

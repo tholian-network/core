@@ -59,7 +59,7 @@ func (cache *Responses) Add(value structs.Response) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.System != "" && value.Type != "" && value.Datetime.IsValid() {
 
@@ -1538,7 +1538,7 @@ func (cache *Responses) Remove(identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if identifier != "" {
 

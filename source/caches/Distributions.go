@@ -26,7 +26,7 @@ func (cache *Distributions) Add(value structs.Distribution) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -330,7 +330,7 @@ func (cache *Distributions) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

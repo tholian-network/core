@@ -30,7 +30,7 @@ func (cache *Weaknesses) Add(value structs.Weakness) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -331,7 +331,7 @@ func (cache *Weaknesses) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

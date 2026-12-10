@@ -12,8 +12,8 @@ func compareVersionRelease(a string, b string) int {
 	length_a := len(chunks_a)
 	length_b := len(chunks_b)
 
-	var check_a string
-	var check_b string
+	check_a := ""
+	check_b := ""
 
 	if length_a == 1 && length_b == 1 {
 

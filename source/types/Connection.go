@@ -371,7 +371,7 @@ func isValidEndpoint(socket Socket) bool {
 
 func (connection *Connection) Equal(value Connection) bool {
 
-	var result bool = false
+	result := false
 
 	if connection.Source.Host == value.Source.Host &&
 		connection.Source.Port == value.Source.Port &&

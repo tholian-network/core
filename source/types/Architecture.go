@@ -263,7 +263,7 @@ func (architecture *Architecture) UnmarshalJSON(data []byte) error {
 
 func (architecture Architecture) IsValid() bool {
 
-	var result bool
+	result := false
 
 	if IsArchitecture(architecture.String()) {
 		result = true

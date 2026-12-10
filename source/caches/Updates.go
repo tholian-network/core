@@ -29,7 +29,7 @@ func (cache *Updates) Add(value structs.Update) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Vendor != "" && value.Name != "" && value.Version.String() != "" {
 
@@ -243,7 +243,7 @@ func (cache *Updates) Remove(identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if identifier != "" {
 

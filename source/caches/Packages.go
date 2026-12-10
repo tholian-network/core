@@ -31,7 +31,7 @@ func (cache *Packages) Add(value structs.Package) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Vendor != "" && value.Name != "" && value.Version.String() != "" {
 
@@ -405,7 +405,7 @@ func (cache *Packages) Remove(identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if identifier != "" {
 

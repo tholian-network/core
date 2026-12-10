@@ -18,7 +18,7 @@ func NewQueue[Type comparable]() *Queue[Type] {
 
 func (queue *Queue[Type]) Add(value Type) bool {
 
-	var result bool
+	result := false
 
 	queue.mutex.Lock()
 
@@ -45,7 +45,7 @@ func (queue *Queue[Type]) Add(value Type) bool {
 
 func (queue *Queue[Type]) Contains(value Type) bool {
 
-	var result bool
+	result := false
 
 	queue.mutex.RLock()
 
@@ -107,7 +107,7 @@ func (queue *Queue[Type]) Shift() (Type, bool) {
 
 func (queue *Queue[Type]) Remove(value Type) bool {
 
-	var result bool
+	result := false
 
 	queue.mutex.Lock()
 

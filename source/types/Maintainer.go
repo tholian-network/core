@@ -10,7 +10,7 @@ type Maintainer struct {
 
 func IsMaintainer(value string) bool {
 
-	var result bool
+	result := false
 
 	if strings.Contains(value, " <") && strings.Contains(value, "@") && strings.HasSuffix(value, ">") {
 
@@ -88,7 +88,7 @@ func ToMaintainer(value string) Maintainer {
 
 func (maintainer *Maintainer) Equal(value Maintainer) bool {
 
-	var result bool
+	result := false
 
 	if maintainer.Name == value.Name {
 		result = true
@@ -118,7 +118,7 @@ func (maintainer *Maintainer) IsValid() bool {
 
 func (maintainer *Maintainer) Parse(value string) bool {
 
-	var result bool
+	result := false
 
 	if strings.Contains(value, " <") && strings.Contains(value, "@") && strings.HasSuffix(value, ">") {
 

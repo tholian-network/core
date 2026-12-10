@@ -31,7 +31,7 @@ func (cache *Programs) Add(value structs.Program) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.PID != 0 && value.Name != "" && value.Command != "" {
 
@@ -268,7 +268,7 @@ func (cache *Programs) Remove(pid uint) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if pid != 0 {
 

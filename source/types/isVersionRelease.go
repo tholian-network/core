@@ -4,8 +4,7 @@ import "slices"
 
 func isVersionRelease(value string) bool {
 
-	var result bool
-
+	result := false
 	chunks := toVersionReleaseParts(value)
 
 	if len(chunks) == 1 {

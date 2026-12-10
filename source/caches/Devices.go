@@ -31,7 +31,7 @@ func (cache *Devices) Add(value structs.Device) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Bus != "" && value.System != nil {
 
@@ -526,7 +526,7 @@ func (cache *Devices) Remove(identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if strings.HasPrefix(identifier, "usb:") || strings.HasPrefix(identifier, "pci:") {
 

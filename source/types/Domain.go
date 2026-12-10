@@ -7,7 +7,7 @@ type Domain string
 
 func isASCIILabel(value string) bool {
 
-	var result bool = true
+	result := false
 
 	for v := 0; v < len(value); v++ {
 

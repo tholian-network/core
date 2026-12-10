@@ -5,8 +5,7 @@ import "strings"
 
 func formatUint(number uint, length int) string {
 
-	var result string
-
+	result := ""
 	chunk := strconv.FormatUint(uint64(number), 10)
 
 	if length == 0 {

@@ -7,7 +7,7 @@ type ASN int
 
 func IsASN(value string) bool {
 
-	var result bool = false
+	result := false
 
 	if strings.HasPrefix(value, "AS") && len(value) >= 3 {
 

@@ -28,7 +28,7 @@ func (cache *Timeslots) Add(value structs.Timeslot) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Offset != "" {
 
@@ -224,7 +224,7 @@ func (cache *Timeslots) Remove(offset string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if offset != "" {
 

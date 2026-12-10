@@ -16,7 +16,7 @@ type Criteria struct {
 
 func (criteria *Criteria) HasCriteria() bool {
 
-	var result bool = false
+	result := false
 
 	if len(criteria.Criteria) > 0 {
 		result = true
@@ -28,7 +28,7 @@ func (criteria *Criteria) HasCriteria() bool {
 
 func (criteria *Criteria) HasCriterion() bool {
 
-	var result bool = false
+	result := false
 
 	if len(criteria.Criterion) > 0 {
 		result = true
@@ -40,7 +40,7 @@ func (criteria *Criteria) HasCriterion() bool {
 
 func (criteria *Criteria) IsAND() bool {
 
-	var result bool = false
+	result := false
 
 	if criteria.Operator == "AND" {
 		result = true
@@ -52,7 +52,7 @@ func (criteria *Criteria) IsAND() bool {
 
 func (criteria *Criteria) IsOR() bool {
 
-	var result bool = false
+	result := false
 
 	if criteria.Operator == "OR" {
 		result = true
@@ -64,7 +64,7 @@ func (criteria *Criteria) IsOR() bool {
 
 func (criteria *Criteria) ToCriterions() []Criterion {
 
-	var filtered []Criterion
+	filtered := make([]Criterion, 0)
 
 	if criteria.HasCriteria() {
 
@@ -94,21 +94,20 @@ func (criteria *Criteria) ToCriterions() []Criterion {
 
 func (criteria *Criteria) ToLog() string {
 
-	var buffer bytes.Buffer
-
+	buffer := bytes.Buffer{}
 	buffer.WriteString("Criteria({\n")
 	buffer.WriteString("    Operator: \"" + criteria.Operator + "\",\n")
 	buffer.WriteString("    Criteria: [\n")
 
 	for c := 0; c < len(criteria.Criteria); c++ {
 
-		var chunk = criteria.Criteria[c].ToLog()
+		chunk := criteria.Criteria[c].ToLog()
 
 		if c < len(criteria.Criteria)-1 {
 			chunk += ","
 		}
 
-		var lines = strings.Split(chunk, "\n")
+		lines := strings.Split(chunk, "\n")
 
 		for l := 0; l < len(lines); l++ {
 			buffer.WriteString("        " + lines[l] + "\n")
@@ -121,13 +120,13 @@ func (criteria *Criteria) ToLog() string {
 
 	for c := 0; c < len(criteria.Criterion); c++ {
 
-		var chunk = criteria.Criterion[c].ToLog()
+		chunk := criteria.Criterion[c].ToLog()
 
 		if c < len(criteria.Criterion)-1 {
 			chunk += ","
 		}
 
-		var lines = strings.Split(chunk, "\n")
+		lines := strings.Split(chunk, "\n")
 
 		for l := 0; l < len(lines); l++ {
 			buffer.WriteString("        " + lines[l] + "\n")

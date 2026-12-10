@@ -34,7 +34,7 @@ func (cache *Proxies) Add(value structs.Proxy) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -373,7 +373,7 @@ func (cache *Proxies) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

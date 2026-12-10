@@ -44,7 +44,7 @@ func (cache *Mitigations) Add(value structs.Mitigation) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Incident.System != "" &&
 		value.Incident.Type != "" &&
@@ -629,7 +629,7 @@ func (cache *Mitigations) RemoveByIncident(incident_identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if strings.Contains(incident_identifier, ":") {
 
@@ -663,7 +663,7 @@ func (cache *Mitigations) RemoveByResponse(response_identifier string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if strings.Contains(response_identifier, ":") {
 

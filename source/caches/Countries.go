@@ -32,7 +32,7 @@ func (cache *Countries) Add(value structs.Country) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.ISO != "" && value.Name != "" {
 
@@ -401,7 +401,7 @@ func (cache *Countries) Remove(iso string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if iso != "" {
 

@@ -29,7 +29,7 @@ func (cache *Credentials) Add(value structs.Credential) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" && value.Type != "" {
 
@@ -238,7 +238,7 @@ func (cache *Credentials) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

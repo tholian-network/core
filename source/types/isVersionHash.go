@@ -2,7 +2,7 @@ package types
 
 func isVersionHash(value string) bool {
 
-	var result bool
+	result := false
 
 	// git-describe prefixes hashes with "g"
 	if len(value) > 1 && string(value[0]) == "g" {

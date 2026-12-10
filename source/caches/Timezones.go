@@ -27,7 +27,7 @@ func (cache *Timezones) Add(value structs.Timezone) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -148,7 +148,7 @@ func (cache *Timezones) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

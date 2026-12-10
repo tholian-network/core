@@ -34,7 +34,7 @@ func (cache *Providers) Add(value structs.Provider) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" {
 
@@ -362,7 +362,7 @@ func (cache *Providers) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

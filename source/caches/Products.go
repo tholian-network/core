@@ -30,7 +30,7 @@ func (cache *Products) Add(value structs.Product) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Type != "" {
 
@@ -281,7 +281,7 @@ func (cache *Products) Remove(name string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if name != "" {
 

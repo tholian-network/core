@@ -33,7 +33,7 @@ func (cache *Networks) Add(value structs.Network) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if value.Name != "" && strings.HasPrefix(value.Name, "AS") {
 
@@ -460,7 +460,7 @@ func (cache *Networks) Remove(asn string) bool {
 
 	cache.mutex.Lock()
 
-	var result bool
+	result := false
 
 	if asn != "" && strings.HasPrefix(asn, "AS") {
 

@@ -19,7 +19,7 @@ func NewMap[Type any]() *Map[Type] {
 
 func (self *Map[Type]) Contains(key string) bool {
 
-	var result bool
+	result := false
 
 	self.mutex.RLock()
 
@@ -83,7 +83,7 @@ func (self *Map[Type]) Keys() []string {
 
 func (self *Map[Type]) Remove(key string) bool {
 
-	var result bool
+	result := false
 
 	self.mutex.Lock()
 
