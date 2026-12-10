@@ -65,7 +65,25 @@ func (timeslot *Timeslot) Matches(offset string, country string, timezone string
 
 func (timeslot *Timeslot) MatchesCountry(value string) bool {
 
-	if timeslot.Country == value {
+	if isISOCode(timeslot.Country) == true && isISOCode(value) == true {
+
+		if timeslot.Country == value {
+			return true
+		}
+
+	} else if isISOCode(timeslot.Country) == true && isISOCode(value) == false {
+
+		if timeslot.Country == toISOCode(value) {
+			return true
+		}
+
+	} else if isISOCode(timeslot.Country) == false && isISOCode(value) == true {
+
+		if toISOCode(timeslot.Country) == value {
+			return true
+		}
+
+	} else if timeslot.Country == value {
 		return true
 	} else if timeslot.Country == Any {
 		return true
