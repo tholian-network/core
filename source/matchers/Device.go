@@ -4,8 +4,8 @@ import "strings"
 
 type Device struct {
 	Name   string `json:"name"`
-	Vendor string `json:"vendor"`
 	Device string `json:"device"`
+	Vendor string `json:"vendor"`
 	Bus    string `json:"bus"`
 }
 
@@ -14,8 +14,8 @@ func NewDevice() Device {
 	var device Device
 
 	device.Name = Any
-	device.Vendor = Any
 	device.Device = Any
+	device.Vendor = Any
 	device.Bus = Any
 
 	return device
@@ -27,8 +27,8 @@ func ToDevice(value string) Device {
 	var device Device
 
 	device.Name = Any
-	device.Vendor = Any
 	device.Device = Any
+	device.Vendor = Any
 	device.Bus = Any
 
 	device.SetName(value)
@@ -40,8 +40,8 @@ func ToDevice(value string) Device {
 func (device *Device) Equal(value Device) bool {
 
 	if device.Name == value.Name &&
-		device.Vendor == value.Vendor &&
 		device.Device == value.Device &&
+		device.Vendor == value.Vendor &&
 		device.Bus == value.Bus {
 		return true
 	}
@@ -53,8 +53,8 @@ func (device *Device) Equal(value Device) bool {
 func (device *Device) IsValid() bool {
 
 	if device.Name != Any ||
-		device.Vendor != Any ||
 		device.Device != Any ||
+		device.Vendor != Any ||
 		device.Bus != Any {
 		return true
 	}
@@ -63,8 +63,8 @@ func (device *Device) IsValid() bool {
 
 }
 
-func (device *Device) Matches(name string, vendor string, device_ string, bus string) bool {
-	return device.MatchesName(name) && device.MatchesVendor(vendor) && device.MatchesDevice(device_) && device.MatchesBus(bus)
+func (device *Device) Matches(name string, device_ string, vendor string, bus string) bool {
+	return device.MatchesName(name) && device.MatchesDevice(device_) && device.MatchesVendor(vendor) && device.MatchesBus(bus)
 }
 
 func (device *Device) MatchesBus(value string) bool {
